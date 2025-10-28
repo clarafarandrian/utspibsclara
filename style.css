@@ -1,0 +1,212 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap');
+
+/* RESET DASAR */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #fff8f0;
+  color: #4a1f1f;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* HEADER */
+header {
+  background-color: #800000;
+  padding: 20px;
+  border-bottom: 4px solid #d8b9a0;
+  border-radius: 0 0 15px 15px;
+  width: 100%;
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.foto-profil {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #d8b9a0;
+}
+
+.judul-header h1 {
+  margin: 0;
+  font-size: 26px;
+  color: #fff8f0;
+}
+
+.judul-header p {
+  margin: 5px 0 0;
+  font-weight: 500;
+  color: #f5d6c6;
+}
+
+/* STRUKTUR UTAMA */
+main {
+  display: flex;
+  flex-wrap: nowrap;
+  width: 100%;
+  flex: 1;
+}
+
+/* NAV */
+nav {
+  background-color: #93353e;
+  padding: 25px;
+  width: 25%;
+  color: #fff8f0;
+}
+
+nav ul {
+  list-style: none;
+}
+
+nav li {
+  margin: 15px 0;
+}
+
+nav a {
+  color: #fff8f0;
+  text-decoration: none;
+  font-weight: 500;
+  display: block;
+  padding: 10px;
+  border-radius: 8px;
+  transition: 0.3s ease;
+}
+
+nav a:hover {
+  background-color: #c08552;
+  color: #4a1f1f;
+}
+
+/* SECTION */
+section {
+  width: 50%;
+  padding: 25px;
+  background-color: #fffdf7;
+}
+
+section h2 {
+  color: #800000;
+  border-bottom: 2px solid #c08552;
+  padding-bottom: 6px;
+  margin-top: 0;
+}
+
+/* ASIDE */
+aside {
+  width: 25%;
+  background-color: #f2e1c2;
+  padding: 25px;
+}
+
+aside h3 {
+  color: #4a1f1f;
+  border-bottom: 2px solid #a23e48;
+  padding-bottom: 5px;
+}
+
+/* FOOTER */
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #800000;
+  color: #fff8f0;
+  padding: 15px 25px;
+  border-top: 4px solid #c08552;
+  border-radius: 15px 15px 0 0;
+  width: 100%;
+}
+
+.footer-left {
+  flex: 1;
+  text-align: left;
+}
+
+.footer-right {
+  flex: 1;
+  text-align: right;
+}
+
+footer p {
+  margin: 3px 0;
+}
+
+/* ARTIKEL (KONTEN DINAMIS) */
+article {
+  display: none;
+}
+
+article:target {
+  display: block;
+}
+
+body:not(:has(:target)) #biodata {
+  display: block;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  main {
+    flex-direction: column;
+  }
+
+  nav, section, aside {
+    width: 100%;
+  }
+
+  .header-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  footer {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .footer-left, .footer-right {
+    text-align: center;
+  }
+}
+/* ===== TABLET LANDSCAPE (NAV 25%, SECTION 75%, ASIDE 100%) ===== */
+@media (min-width: 901px) and (max-width: 1200px) {
+  main {
+    display: grid;
+    grid-template-columns: 25% 75%;
+    grid-template-areas:
+      "nav section"
+      "aside aside";
+    gap: 20px;
+    width: 100%;
+  }
+
+  nav {
+    grid-area: nav;
+    width: 100%;
+  }
+
+  section {
+    grid-area: section;
+    width: 100%;
+  }
+
+  aside {
+    grid-area: aside;
+    width: 100%;
+  }
+}
